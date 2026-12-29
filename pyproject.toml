@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "assemblyguard"
+version = "0.1.0"
+description = "Learned connector insertion with a simulated FR3 that does not know exactly where the socket is"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mujoco==4.1.0",
+    "numpy==2.5.5",
+]
+
+[dependency-groups]
+dev = ["pytest==9.1.1", "ruff==0.17.3"]
+learning = ["torch==2.16.0", "scikit-learn==1.10.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["scripts"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]
+ignore = ["B007", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+# SVG markup
+"scripts/plug_chart.py" = ["E501"]
+"scripts/plug_see_chart.py" = ["E501"]

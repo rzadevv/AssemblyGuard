@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>How a part is plugged in: see, plug in, check</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#5b6675"/></marker></defs>
+<rect width="1200" height="560" rx="14" fill="#0f1319"/>
+<rect x="32" y="36" width="5" height="96" rx="2.5" fill="#3987e5"/>
+<text x="52" y="74" font-size="23" fill="#f2f4f7" text-anchor="start" font-weight="600">See</text>
+<text x="52" y="99" font-size="15" fill="#9aa4b2" text-anchor="start" font-weight="400">once, before</text>
+<text x="52" y="119" font-size="15" fill="#9aa4b2" text-anchor="start" font-weight="400">contact</text>
+<rect x="222" y="36" width="220" height="96" rx="9" fill="#1a212b" stroke="#2b3441" stroke-width="1.5"/>
+<text x="332.0" y="66" font-size="17" fill="#f2f4f7" text-anchor="middle" font-weight="600">Wrist camera</text>
+<text x="332.0" y="90" font-size="15" fill="#9aa4b2" text-anchor="middle" font-weight="400">3 pictures from 3 places</text>
+<text x="332.0" y="111" font-size="15" fill="#9aa4b2" text-anchor="middle" font-weight="400">224 × 224, grey</text>
+<path d="M442 84H484" fill="none" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+<rect x="488" y="36" width="250" height="96" rx="9" fill="#1a212b" stroke="#3987e5" stroke-width="2"/>
+<text x="613.0" y="66" font-size="17" fill="#f2f4f7" text-anchor="middle" font-weight="600">Vision network</text>
+<text x="613.0" y="90" font-size="15" fill="#9aa4b2" text-anchor="middle" font-weight="400">offset from plug to socket</text>
+<text x="613.0" y="111" font-size="15" fill="#9aa4b2" text-anchor="middle" font-weight="400">and how sure it is</text>
+<path d="M738 84H780" fill="none" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+<rect x="784" y="36" width="384" height="96" rx="9" fill="#1a212b" stroke="#2b3441" stroke-width="1.5"/>
+<text x="976.0" y="66" font-size="17" fill="#f2f4f7" text-anchor="middle" font-weight="600">Where the socket is</text>
+<text x="976.0" y="90" font-size="15" fill="#9aa4b2" text-anchor="middle" font-weight="400">three readings and the rough location,</text>
+<text x="976.0" y="111" font-size="15" fill="#9aa4b2" text-anchor="middle" font-weight="400">each weighted by its certainty</text>
+<rect x="32" y="212" width="5" height="96" rx="2.5" fill="#d95926"/>
+<text x="52" y="250" font-size="23" fill="#f2f4f7" text-anchor="start" font-weight="600">Plug in</text>
+<text x="52" y="275" font-size="15" fill="#9aa4b2" text-anchor="start" font-weight="400">20 targets</text>
+<text x="52" y="295" font-size="15" fill="#9aa4b2" text-anchor="start" font-weight="400">a second</text>
+<rect x="222" y="212" width="220" height="96" rx="9" fill="#1a212b" stroke="#2b3441" stroke-width="1.5"/>
+<text x="332.0" y="242" font-size="17" fill="#f2f4f7" text-anchor="middle" font-weight="600">What the robot feels</text>
+<text x="332.0" y="266" font-size="15" fill="#9aa4b2" text-anchor="middle" font-weight="400">hand pose, finger opening,</text>
+<text x="332.0" y="287" font-size="15" fill="#9aa4b2" text-anchor="middle" font-weight="400">wrist force: last 0.8 s</text>
+<path d="M442 260H484" fill="none" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+<rect x="488" y="212" width="250" height="96" rx="9" fill="#1a212b" stroke="#d95926" stroke-width="2"/>
+<text x="613.0" y="242" font-size="17" fill="#f2f4f7" text-anchor="middle" font-weight="600">Flow-matching policy</text>
+<text x="613.0" y="266" font-size="15" fill="#9aa4b2" text-anchor="middle" font-weight="400">every 0.2 s: the next targets,</text>
+<text x="613.0" y="287" font-size="15" fill="#9aa4b2" text-anchor="middle" font-weight="400">and “am I done?”</text>
+<path d="M738 260H780" fill="none" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+<rect x="784" y="212" width="170" height="96" rx="9" fill="#1a212b" stroke="#2b3441" stroke-width="1.5"/>
+<text x="869.0" y="242" font-size="17" fill="#f2f4f7" text-anchor="middle" font-weight="600">Push limit</text>
+<text x="869.0" y="266" font-size="15" fill="#9aa4b2" text-anchor="middle" font-weight="400">8 N above the</text>
+<text x="869.0" y="287" font-size="15" fill="#9aa4b2" text-anchor="middle" font-weight="400">resistance</text>
+<path d="M954 260H994" fill="none" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+<rect x="998" y="212" width="170" height="96" rx="9" fill="#1a212b" stroke="#2b3441" stroke-width="1.5"/>
+<text x="1083.0" y="242" font-size="17" fill="#f2f4f7" text-anchor="middle" font-weight="600">Arm control</text>
+<text x="1083.0" y="266" font-size="15" fill="#9aa4b2" text-anchor="middle" font-weight="400">joint torques</text>
+<text x="1083.0" y="287" font-size="15" fill="#9aa4b2" text-anchor="middle" font-weight="400">at 500 Hz</text>
+<path d="M976 132V172H332V208" fill="none" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+<rect x="488" y="338" width="250" height="74" rx="9" fill="#1a212b" stroke="#d95926" stroke-width="2"/>
+<text x="613.0" y="368" font-size="17" fill="#f2f4f7" text-anchor="middle" font-weight="600">Learned corrections</text>
+<text x="613.0" y="392" font-size="15" fill="#9aa4b2" text-anchor="middle" font-weight="400">up to 1.5 mm and 2°, every 0.1 s</text>
+<path d="M738 375H761V266" fill="none" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1083 308V440H200V260H218" fill="none" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+<text x="1071" y="430" font-size="14" fill="#9aa4b2" text-anchor="start" font-weight="400"></text>
+<rect x="860" y="431" width="160" height="18" fill="#0f1319"/>
+<text x="940" y="445" font-size="15" fill="#9aa4b2" text-anchor="middle" font-weight="400">the arm moves</text>
+<rect x="32" y="466" width="5" height="68" rx="2.5" fill="#199e70"/>
+<text x="52" y="496" font-size="23" fill="#f2f4f7" text-anchor="start" font-weight="600">Check</text>
+<text x="52" y="521" font-size="15" fill="#9aa4b2" text-anchor="start" font-weight="400">after “done”</text>
+<rect x="222" y="466" width="300" height="68" rx="9" fill="#1a212b" stroke="#2b3441" stroke-width="1.5"/>
+<text x="372.0" y="496" font-size="17" fill="#f2f4f7" text-anchor="middle" font-weight="600">Let go and back off</text>
+<text x="372.0" y="520" font-size="15" fill="#9aa4b2" text-anchor="middle" font-weight="400">the robot has decided it is done</text>
+<path d="M522 500H564" fill="none" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+<rect x="568" y="466" width="250" height="68" rx="9" fill="#1a212b" stroke="#199e70" stroke-width="2"/>
+<text x="693.0" y="496" font-size="17" fill="#f2f4f7" text-anchor="middle" font-weight="600">Pull with 10 N</text>
+<text x="693.0" y="520" font-size="15" fill="#9aa4b2" text-anchor="middle" font-weight="400">by the test, not the robot</text>
+<path d="M818 500H860" fill="none" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+<rect x="864" y="466" width="304" height="68" rx="9" fill="#1a212b" stroke="#2b3441" stroke-width="1.5"/>
+<text x="1016.0" y="496" font-size="17" fill="#f2f4f7" text-anchor="middle" font-weight="600">Counts only if it holds</text>
+<text x="1016.0" y="520" font-size="15" fill="#9aa4b2" text-anchor="middle" font-weight="400">fully in, moved less than 1 mm</text>
+</svg>
