@@ -41,8 +41,6 @@ When the robot is 2.5 to 3 mm off after looking, touch still gets 98% of the par
 - Three times as many demonstrations gave only 0.3 points. Letting the robot turn the plug and search wider gave 28.
 - Copying the tuned script and limiting how hard the robot pushes gave about 8 more. Reinforcement learning gave the
   last 2.3 (2.7 with finer physics steps).
-- With very large position errors, two new rules in the script helped a lot (85.3% to 89.9%). New policies that learned
-  from this script did not beat it.
 
 ## How it works
 
