@@ -26,6 +26,11 @@ class Motion:
 
 
 WIDE = Motion(reach=0.0055, speed=11 / 6, catch=0.0008)
+# numbers for the patient script
+SHALLOW = 0.004
+TURNING = np.deg2rad(0.04)  # slower than this per tick counts as not turning
+LONGEST_TURN = 60  # ticks
+SEATED = DEPTH - 0.0016  # depth from the first contact that counts as seated
 
 
 class Teacher:
@@ -33,10 +38,11 @@ class Teacher:
 
     `wide` searches a larger area and tries again from the place where the plug dropped in.
     `twist` turns the plug to reduce the measured torque.
+    `patient` waits while the plug still turns, and measures the depth from the first contact.
     """
 
-    def __init__(self, seed, wide=False, twist=False, motion=None):
-        self.wide, self.twist = wide, twist
+    def __init__(self, seed, wide=False, twist=False, patient=False, motion=None):
+        self.wide, self.twist, self.patient = wide, twist, patient
         self.motion = motion or (WIDE if wide else Motion())
         self.centre = np.zeros(2)
         self.rng = np.random.default_rng([seed, 2])
@@ -44,6 +50,8 @@ class Teacher:
         self.ticks = 0
         self.seated = 0
         self.stuck = 0
+        self.turned = 0
+        self.surface = None  # height of the first contact
 
     def enter(self, phase):
         self.phase, self.ticks = phase, 0
@@ -54,6 +62,11 @@ class Teacher:
         motion = self.motion
         target = reference.copy()
         self.ticks += 1
+        relief = np.clip(
+            reference[3] + motion.twist_gain * observed[14] / TURN_STIFFNESS, -motion.twist_limit, motion.twist_limit
+        )
+        if self.patient and self.phase in ('descend', 'search') and push > 3.0:
+            self.surface = position[2] if self.surface is None else min(self.surface, position[2])
         if self.phase == 'approach':
             goal = np.array([0.0, 0.0, -0.006])  # above the socket
             step = goal - reference[:3]
@@ -89,20 +102,23 @@ class Teacher:
                 self.enter('descend')
         elif self.phase == 'press':
             if self.ticks == 1:
-                self.seated = self.stuck = 0
+                self.seated = self.stuck = self.turned = 0
             target[:2] = 0.5 * reference[:2] + 0.5 * position[:2]
             target[2] = position[2] + min(max(push, 0.0) + motion.press_n, motion.press_limit_n) / STIFFNESS[2]
             deep = position[2] > DEPTH - 0.0025
+            turning = False
+            if self.surface is not None:
+                depth = position[2] - self.surface
+                deep = depth > SEATED
+                turning = depth < SHALLOW and TURNING < abs(relief - reference[3]) and abs(relief) < motion.twist_limit
+                turning = turning and self.turned < LONGEST_TURN
+                self.turned += turning
             loaded = push > motion.seated_n and abs(observed[8]) < 0.002
             self.seated = self.seated + 1 if loaded and deep else 0
-            self.stuck = self.stuck + 1 if loaded and not deep else 0
+            self.stuck = (self.stuck if turning else self.stuck + 1) if loaded and not deep else 0
             if self.stuck > 10:
                 self.enter('lift')
         inside = self.phase == 'press' or self.phase == 'search' and position[2] > self.contact[2] + 0.0004
         if self.twist and inside:
-            target[3] = np.clip(
-                reference[3] + motion.twist_gain * observed[14] / TURN_STIFFNESS,
-                -motion.twist_limit,
-                motion.twist_limit,
-            )
+            target[3] = relief
         return target, self.seated >= 4

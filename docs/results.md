@@ -109,6 +109,36 @@ script is as good as the policy here, so what helps is the search, not that it i
 
 Pushing straight works up to about 1.5 mm of error. Between 1.5 and 2 mm it gets 63.3%, above 2.5 mm nothing.
 
+## 5. A better script
+
+The tuned script failed in two ways. It gave up while the plug was still turning into the opening, and it trusted the
+estimated height of the socket too much. So two rules were added (`--fix patient`): wait while the plug turns, and
+measure the depth from the first contact.
+
+Then five new policies learned from the new script. They are compared with five old ones, the three from part 3 and two
+more. The test used 10,000 new parts with doubled error and 4,000 with tripled error.
+
+| | Doubled: completed | false "done" | Tripled: completed | false "done" |
+|---|---:|---:|---:|---:|
+| Tuned script | 98.4% | 0.5% | 85.3% | 3.7% |
+| **New script** | 98.4% | 0.4% | **89.9%** | 3.2% |
+| Old policies, mean of five | 98.5% | 0.7% | 87.6% | 4.4% |
+| New policies, mean of five | 98.2% | 1.0% | 89.2% | 5.3% |
+
+- The new script is clearly better with tripled error (4.6 points, 97.5% interval 3.8 to 5.4). With doubled error it is
+  the same, although a smaller test before had looked better.
+- The new policies are a bit better with tripled error (1.6 points, 1.0 to 2.2), but they say "done" wrongly more
+  often. With doubled error they are 0.3 points worse.
+- The new policies are not better than the new script.
+- Before practice the new policies were 5.7 points ahead with tripled error. After practice it was only 2.0, on the same
+  2,000 parts.
+- The new script still has a problem. Sometimes it lifts a plug that is already in. With normal error it lost 8 of 2,000
+  parts this way (99.5% against 99.9%).
+
+Five policies per group are not many, so this does not show that a better teacher always helps. The old policies also
+learned from an earlier script with other numbers, so it is not clear if the numbers or the two rules made the
+difference.
+
 ## Mistakes on the way
 
 - The pictures without the plug still showed a small marker at the plug tip. Those results were thrown away and the

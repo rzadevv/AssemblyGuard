@@ -15,6 +15,7 @@ FIXES = {
     'twist': dict(twist=True),
     'reach': dict(wide=True),
     'both': dict(twist=True, wide=True),
+    'patient': dict(twist=True, wide=True, patient=True),
     'soft': {},
 }
 # conditions that were never used in training:

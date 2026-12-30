@@ -62,9 +62,10 @@ def practice(name, level, groups):
         print(condition, len(runs[groups[0]][0]['part']), 'parts')
         for who, group in runs.items():
             print(f'  {who:14s}{shares(group)}  each {[round(float(mean([r]).mean()), 2) for r in group]}')
-        for other in runs:
-            if other != groups[0]:
-                print(f'  {groups[0]} - {other:14s}{gap(runs[groups[0]], runs[other], level)}')
+        for one in groups:
+            for other in runs:
+                if one in runs and other != one:
+                    print(f'  {one} - {other:14s}{gap(runs[one], runs[other], level)}')
 
 
 def see():
@@ -108,5 +109,6 @@ def development():
 if __name__ == '__main__':
     see()
     practice('practice-round-two.csv.gz', 0.975, ('practised',))
+    practice('better-script.csv.gz', 0.975, ('new', 'patient'))
     practice('practice-round-one.csv.gz', 0.95, ('practised',))
     development()
